@@ -1,34 +1,56 @@
 Laravel projekt létrehozása:
-    `composer create-project --prefer-dist laravel/laravel . "^12.0"`
+`composer create-project --prefer-dist laravel/laravel . "^12.0"`
 
-Laravel verzióellenörzés:
-    `php artisan --version`
+Laravel verzióellenőrzés:
+`php artisan --version`
 
-Adatbázis-kapcsolat szerkesztése:
-    - backend/.env fájl szerkesztése
+Alkalmazáskulcs generálása (ha a `.env` fájlt kézzel hoztad létre):
+`php artisan key:generate`
 
-    `APP_URL=http://localhost:8001`
+Mappajogosultságok beállítása (Linux / Docker környezetben):
+`chmod -R 775 storage bootstrap/cache`
 
-    ```
-    DB_CONNECTION=mysql
-    DB_HOST=db
-    DB_PORT=3306
-    DB_DATABASE=todo_db
-    DB_USERNAME=todo
-    DB_PASSWORD=todo_secret
-    ```
+Adatbázis-kapcsolat szerkesztése (`backend/.env` fájl):
+```env
+APP_URL=http://localhost:8001
 
-API-támogatás telepítése:
-    `php artisan install:api`
+DB_CONNECTION=mysql
+DB_HOST=db
+DB_PORT=3306
+DB_DATABASE=todo_db
+DB_USERNAME=todo
+DB_PASSWORD=todo_secret
+```
+
+Konfigurációs gyorsítótár ürítése (`.env` módosítás után):
+`php artisan optimize:clear`
+
+API-támogatás (és Sanctum) telepítése:
+`php artisan install:api`
+
+CORS konfiguráció publikálása (különálló frontendhez):
+`php artisan config:publish cors`
 
 API-útvonalak listázása:
-    `php artisan route:list --path=api`
+`php artisan route:list --path=api`
 
-Migráció futtatása (Adatbázis szerkezet kialakítása): 
-    `php artisan migrate`
+Migráció futtatása (adatbázis-szerkezet kialakítása):
+`php artisan migrate`
 
-Migráció ellenörzése:
-    `php artisan migrate:status`
+Migráció ellenőrzése:
+`php artisan migrate:status`
+
+Példaadatok (Seeder) betöltése:
+`php artisan db:seed`
+
+Adatbázis teljes újraindítása és feltöltése tesztadatokkal:
+`php artisan migrate:fresh --seed`
 
 Fejlesztői szerver indítása:
-    `php artisan serve --host=0.0.0.0 --port=8000`
+`php artisan serve --host=0.0.0.0 --port=8000`
+
+Interaktív konzol (lekérdezések teszteléséhez):
+`php artisan tinker`
+
+Élő hibanaplók követése:
+`tail -f storage/logs/laravel.log`
